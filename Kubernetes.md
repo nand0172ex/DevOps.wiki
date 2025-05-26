@@ -70,4 +70,101 @@ Kubernetes cluster do parts me divided hota hai:
 - Yeh Raft algorithm use karta hai taaki sab nodes me consistent data rahe
 
 ---
+### ❓ 5. Describe the Role of Container Runtime in Kubernetes?
+
+**✅ Answer:**
+Container Runtime wo software hota hai jo actual containers ko create, run aur stop karta hai.
+
+**📦 Kubernetes me:**
+- Kubernetes khud containers directly nahi chalata
+- Yeh **container runtime** (jaise Docker, containerd, CRI-O) ko use karta hai via **kubelet**
+
+**🛠 Common Container Runtimes:**
+- Docker (legacy)
+- containerd (lightweight aur CNCF recommended)
+- CRI-O (specially designed for Kubernetes)
+
+**🧠 Summary:**
+Without container runtime, Kubernetes sirf planning kar sakta hai — execute nahi.
+
+---
+
+### ❓ 6. Explain Steps to Install a Kubernetes Cluster using kubeadm?
+
+**✅ Answer:**
+Yeh steps master node ke liye hain (similar worker pe bhi lagte hain):
+
+#### 🔧 Basic Prerequisites:
+- 2 ya zyada Linux nodes (Ubuntu/CentOS)
+- Swap disabled
+- Hostname, firewall, container runtime (e.g., containerd) set
+
+#### 🪜 Steps:
+
+1. **Install kubeadm, kubelet, kubectl:**
+```bash
+apt-get update && apt-get install -y kubelet kubeadm kubectl
+---
+### ❓ 7. What is a Kubernetes Pod and How is it Related to Containers?
+
+**✅ Answer:**
+**Pod** Kubernetes ka **smallest deployable unit** hota hai. Ek pod ke andar:
+- Ek ya zyada containers ho sakte hain
+- Sab containers same **network namespace** (IP, port) aur volumes share karte hain
+
+**🧩 Example:**
+Agar tumhare paas ek app container hai aur ek logging sidecar container — dono **ek hi pod** me rahenge.
+
+**🔁 Relation with Containers:**
+- Kubernetes containers ko directly deploy nahi karta
+- Har container ko **ek pod ke andar** chalaya jaata hai
+
+**🧠 Samajhne ke liye:**
+> **Pod = Container(s) + Shared Environment**
+
+---
+
+### ❓ 8. Describe the Function of the kube-scheduler?
+
+**✅ Answer:**
+**kube-scheduler** Kubernetes control plane ka part hai jo decide karta hai ki **kaunsa pod, kaunse node pe chalega**.
+
+**📋 Scheduler kya check karta hai:**
+- Resource request (CPU, Memory)
+- Taints & Tolerations
+- Node Affinity / Anti-Affinity
+- Pod Affinity / Anti-Affinity
+- Node ka health status (Ready / NotReady)
+- Constraints and custom policies
+
+**🧠 Important Point:**
+> Scheduler sirf **pod assign** karta hai — run karne ka kaam **kubelet** karta hai.
+
+---
+
+### ❓ 9. StatefulSet Pod Management Policy?
+
+**✅ Answer:**
+**StatefulSet** ek controller hota hai jo **stateful apps** (jaise DBs, Kafka) ko manage karta hai — jisme pod identity important hoti hai.
+
+**🧾 Pod Management Policy ke 2 mode hote hain:**
+
+1. **OrderedReady (Default)**
+   - Pods ek ke baad ek banenge (0 → 1 → 2…)
+   - Agla pod tabhi banega jab pehla pod `Ready` ho jaaye
+   - Useful for cases like DB cluster setup
+
+2. **Parallel**
+   - Sare pods ek saath create ho jaate hain
+   - Order ka importance nahi hota
+   - Fast rollout ke liye useful hai
+
+**🛠 Example YAML:**
+```yaml
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-app
+spec:
+  podManagementPolicy: Parallel
 
