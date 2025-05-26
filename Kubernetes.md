@@ -967,3 +967,241 @@ CMD ["nginx", "-g", "daemon off;"]</p>
 kubectl exec -it  -- curl :</p></body></html><!--EndFragment-->
 </body>
 </html>
+
+### ❓ 82. What are namespaces in the context of containers?
+
+Namespaces container ke resources ko isolate karte hain. Har container ko ek alag environment milta hai jisme uska apna network, PID, mount points, etc. hota hai.
+
+---
+
+### ❓ 83. How does a container registry work?
+
+Container registry ek storage location hoti hai jahan Docker images ko push aur pull kiya jata hai. Popular registries: Docker Hub, ECR, GCR.
+
+---
+
+### ❓ 84. Explain the concept of container orchestration?
+
+Container orchestration ka matlab hai multiple containers ko manage karna — unka deployment, scaling, networking, aur health management. Kubernetes is a leading tool for this.
+
+---
+
+### ❓ 85. What is Kubernetes namespaces and how relate to security?
+
+Namespaces cluster ke resources ko logical groups me divide karte hain. Har namespace ka apna RBAC, Network Policies wagairah ho sakta hai. Isse security aur isolation achieve hoti hai.
+
+---
+
+### ❓ 86. Explain Role-Based Access Control (RBAC) in Kubernetes?
+
+RBAC define karta hai ki kaun kya kar sakta hai Kubernetes cluster me. Ye roles, clusterRoles, roleBindings, aur clusterRoleBindings ke through kaam karta hai.
+
+---
+
+### ❓ 87. What is pod security policy in Kubernetes?
+
+PodSecurityPolicy (PSP) ek cluster-level resource tha jo define karta tha ki pod ko kis tarah ka access mil sakta hai — jaise privileged access, hostNetwork, etc. (Note: PSP deprecated hai, alternatives: OPA/Gatekeeper)
+
+---
+
+### ❓ 88. How do network policies work in Kubernetes?
+
+NetworkPolicy define karta hai ki kaun se pods ek dusre se communicate kar sakte hain. Ye ingress aur egress rules ke through define hota hai.
+
+---
+
+### ❓ 89. What is the importance of secrets management in Kubernetes?
+
+Secrets sensitive data (passwords, tokens, keys) ko securely store karne ke liye use hote hain. Ye base64 encoded hote hain aur pods me as env var ya volume mount ki tarah inject kiye ja sakte hain.
+
+---
+
+### ❓ 90. How does Kubernetes certificate management work?
+
+Kubernetes TLS certificates use karta hai authentication aur encryption ke liye. kubeadm, cert-manager jaise tools help karte hain certs ko manage karne me.
+
+---
+
+### ❓ 91. Discuss the best practices for Kubernetes security?
+
+* RBAC ka use karo
+* Network Policies apply karo
+* Secrets ko encrypt karo
+* Least privilege access principle follow karo
+* Image scanning karo
+
+---
+
+### ❓ 92. How implement logging and monitoring for security in Kubernetes?
+
+* Fluentd, Prometheus, Grafana, ELK stack use karo
+* Audit Logs enable karo
+* Falco jaisa runtime security tool use karo
+
+---
+
+### ❓ 93. What is RBAC in Kubernetes and why important?
+
+RBAC se hum control kar sakte hain ki user ya service account ko kya access milta hai. Ye security ko tightly control karne ke liye zaroori hai.
+
+---
+
+### ❓ 94. Explain Role and RoleBindings in Kubernetes RBAC?
+
+* Role: Specific namespace ke liye permissions define karta hai
+* RoleBinding: Role ko user/service account se bind karta hai
+
+---
+
+### ❓ 95. How do you configure a pod to use a PVC?
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod
+spec:
+  containers:
+  - name: mycontainer
+    image: nginx
+    volumeMounts:
+    - mountPath: "/usr/share/nginx/html"
+      name: mypvc
+  volumes:
+  - name: mypvc
+    persistentVolumeClaim:
+      claimName: myclaim
+```
+
+---
+
+### ❓ 96. How To Set HostPath as Volume In Kubernetes?
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod
+spec:
+  containers:
+  - name: mycontainer
+    image: busybox
+    command: ["sleep", "3600"]
+    volumeMounts:
+    - mountPath: /data
+      name: myvolume
+  volumes:
+  - name: myvolume
+    hostPath:
+      path: /tmp/data
+      type: Directory
+```
+
+---
+
+### ❓ 97. K8s Persistent Volumes with NFS mount inside Deployment or Pod?
+
+```yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nfs-pv
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteMany
+  nfs:
+    path: /nfs/data
+    server: 192.168.1.100
+```
+
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nfs-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 5Gi
+```
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: app
+        image: nginx
+        volumeMounts:
+        - mountPath: "/usr/share/nginx/html"
+          name: nfs-vol
+      volumes:
+      - name: nfs-vol
+        persistentVolumeClaim:
+          claimName: nfs-pvc
+```
+
+---
+
+### ❓ 98. Kubernetes Mount your RAM DISK EmptyDir?
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ramdisk-pod
+spec:
+  containers:
+  - name: app
+    image: busybox
+    command: ["sleep", "3600"]
+    volumeMounts:
+    - mountPath: /tmp
+      name: dshm
+  volumes:
+  - name: dshm
+    emptyDir:
+      medium: Memory
+```
+
+---
+
+### ❓ 99. Is Container Recreate or Container Restart?
+
+Kubernetes container ko recreate karta hai agar liveness probe fail hoti hai ya pod delete ho jata hai. Restart policy bhi decide karti hai behavior: Always, OnFailure, Never.
+
+---
+
+### ❓ 100. How To Disable Container Communication To API Server?
+
+* Network policy laga ke egress restrict karo
+* RBAC me access deny karo
+* Service Account me unneeded tokens na inject karo (automountServiceAccountToken: false)
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - name: app
+    image: busybox
+    command: ["sleep", "3600"]
+```
