@@ -99,12 +99,8 @@ Yeh steps master node ke liye hain (similar worker pe bhi lagte hain):
 - Swap disabled
 - Hostname, firewall, container runtime (e.g., containerd) set
 
-#### 🪜 Steps:
-
-1. **Install kubeadm, kubelet, kubectl:**
-```bash
-apt-get update && apt-get install -y kubelet kubeadm kubectl
 ---
+
 ### ❓ 7. What is a Kubernetes Pod and How is it Related to Containers?
 
 **✅ Answer:**
