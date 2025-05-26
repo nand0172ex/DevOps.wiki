@@ -642,4 +642,328 @@ kubectl config use-context mycluster
 
 \~/.kube/config stores all configurations.
 
+---
 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h3>❓ 55. Monitor the health status of Kubernetes cluster with kubectl?</h3>
+<p>Kubernetes cluster ki health check karne ke liye aap <code inline="">kubectl</code> ka use kar sakte ho. Kuch basic commands:</p>
+<ul>
+<li>
+<p>Cluster info check karne ke liye:<br>
+kubectl cluster-info</p>
+</li>
+<li>
+<p>Nodes ka status check karne ke liye:<br>
+kubectl get nodes</p>
+</li>
+<li>
+<p>Pods ka health status:<br>
+kubectl get pods --all-namespaces</p>
+</li>
+<li>
+<p>Specific component ka describe:<br>
+kubectl describe pod  -n </p>
+</li>
+</ul>
+<hr>
+<h3>❓ 56. What is a ReplicaSet in Kubernetes?</h3>
+<p>ReplicaSet ek controller hai jo ensure karta hai ki specified number of pod replicas running state me ho. Agar koi pod crash ho jaye, to ReplicaSet new pod create kar deta hai.</p>
+<hr>
+<h3>❓ 57. How does a ReplicaSet differ from Replication Controller?</h3>
+
+Feature | ReplicaSet | Replication Controller
+-- | -- | --
+Label Selector | Supports set-based selectors | Only supports equality-based selectors
+Usage | Newer and recommended | Old and deprecated
+Integration | Used with Deployments | Not used with Deployments
+
+
+<hr>
+<h3>❓ 58. How do you define and use a ReplicaSet in Kubernetes?</h3>
+<p>ReplicaSet ko aap YAML file ke through define karte ho. Example:</p>
+<p>apiVersion: apps/v1<br>
+kind: ReplicaSet<br>
+metadata:<br>
+name: my-replicaset<br>
+spec:<br>
+replicas: 3<br>
+selector:<br>
+matchLabels:<br>
+app: myapp<br>
+template:<br>
+metadata:<br>
+labels:<br>
+app: myapp<br>
+spec:<br>
+containers:<br>
+- name: myapp-container<br>
+image: nginx</p>
+<p>Apply karne ke liye:<br>
+kubectl apply -f replicaset.yaml</p>
+<hr>
+<h3>❓ 59. How to use kubectl for debugging pods and service?</h3>
+<ul>
+<li>
+<p>Pod logs dekhne ke liye:<br>
+kubectl logs </p>
+</li>
+<li>
+<p>Pod shell me jaane ke liye:<br>
+kubectl exec -it  -- /bin/bash</p>
+</li>
+<li>
+<p>Describe pod ya service:<br>
+kubectl describe pod <br>
+kubectl describe svc </p>
+</li>
+<li>
+<p>Events dekhne ke liye:<br>
+kubectl get events --sort-by='.metadata.creationTimestamp'</p>
+</li>
+</ul>
+<hr>
+<h3>❓ 60. What happens if a pod in a ReplicaSet fails?</h3>
+<p>Agar ReplicaSet ke under koi pod fail ho jata hai to ReplicaSet automatically ek naya pod create karta hai taki desired replica count maintain rahe.</p>
+<hr>
+<h3>❓ 61. How to create and manage resources in Kubernetes using kubectl?</h3>
+<ul>
+<li>
+<p>YAML file se resource create karne ke liye:<br>
+kubectl apply -f resource.yaml</p>
+</li>
+<li>
+<p>Resource ko edit karne ke liye:<br>
+kubectl edit  </p>
+</li>
+<li>
+<p>Resource ko delete karne ke liye:<br>
+kubectl delete -f resource.yaml</p>
+</li>
+</ul>
+<hr>
+<h3>❓ 62. How do you ensure high availability with ReplicaSet?</h3>
+<ul>
+<li>
+<p>Multiple replicas specify karo in YAML:<br>
+replicas: 3</p>
+</li>
+<li>
+<p>Pods ko multiple nodes par distribute karne ke liye anti-affinity rules ya taints/tolerations use karo.</p>
+</li>
+<li>
+<p>Health checks use karo via livenessProbe and readinessProbe.</p>
+</li>
+</ul>
+<hr>
+<h3>❓ 63. How do you update pods in a ReplicaSet?</h3>
+<p>Direct ReplicaSet ko update karne se disruption ho sakta hai. Best practice hai ki ReplicaSet ko Deployment ke through manage karo.</p>
+<p>Agar direct update karna ho:</p>
+<ul>
+<li>
+<p>YAML me image ya config update karo</p>
+</li>
+<li>
+<p>Dubara apply karo:<br>
+kubectl apply -f replicaset.yaml</p>
+</li>
+</ul>
+<p>Ya phir:<br>
+kubectl set image rs/my-replicaset myapp-container=nginx:1.21</p>
+<p>But preferred approach hai Deployment ka use karna for rolling updates.</p>
+<hr></body></html><!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h3>❓ 64. What are the use cases for a replicaset?</h3>
+<p>ReplicaSet ka use tab hota hai jab hume ensure karna ho ki kuch specific number of pod replicas hamesha cluster me running ho. Kuch common use cases:</p>
+<ul>
+<li>
+<p>High availability ensure karne ke liye</p>
+</li>
+<li>
+<p>Load balancing across multiple pod replicas</p>
+</li>
+<li>
+<p>Automatic pod replacement on failure</p>
+</li>
+</ul>
+<hr>
+<h3>❓ 65. How does a replicaset work with a deployment?</h3>
+<p>Deployment ek higher-level abstraction hai jo ReplicaSet ko manage karta hai. Deployment se hum:</p>
+<ul>
+<li>
+<p>ReplicaSets create/update karte hain</p>
+</li>
+<li>
+<p>Rolling updates aur rollbacks perform karte hain</p>
+</li>
+</ul>
+<p>Deployment specification me ReplicaSet ka template diya jata hai.</p>
+<hr>
+<h3>❓ 66. Can you scale a replicaset?</h3>
+<p>Haan, ReplicaSet ko manually ya programmatically scale kiya ja sakta hai.</p>
+<p>Text command:</p>
+<p>kubectl scale rs  --replicas=5</p>
+<hr>
+<h3>❓ 67. What is the role of persistent volumes in statefulset?</h3>
+<p>StatefulSet me Persistent Volumes (PV) ka role crucial hota hai, kyunki ye har pod ke liye unique data persistence ensure karta hai. Agar pod delete ho bhi jaye, uska volume preserve rehta hai.</p>
+<hr>
+<h3>❓ 68. Kubernetes manage the pod Identity in a statefulset?</h3>
+<p>Kubernetes har StatefulSet pod ko ek stable identity deta hai jisme:</p>
+<ul>
+<li>
+<p>Stable DNS name (jaise <code inline="">web-0</code>, <code inline="">web-1</code>)</p>
+</li>
+<li>
+<p>Stable Storage (PVC)</p>
+</li>
+</ul>
+<p>Isse pods ko reschedule hone par bhi same identity rehti hai.</p>
+<hr>
+<h3>❓ 69. Statefulset in kubernetes and how differ from deployment?</h3>
+
+Feature | Deployment | StatefulSet
+-- | -- | --
+Pod identity | Dynamic | Stable
+Storage | Shared/Ephemeral | Persistent per pod
+Use case | Stateless apps | Stateful apps
+
+
+<hr>
+<h3>❓ 70. What happens to deployments when a node fails?</h3>
+<p>Deployment ke pods agar failed node me hain, to kube-scheduler unhe automatically healthy nodes me reschedule karta hai — provided unke liye resources available hain.</p>
+<hr>
+<h3>❓ 71. Concept of desired state in kubernetes Deployments?</h3>
+<p>Desired state wo configuration hai jo user define karta hai — jaise number of replicas, image version, etc. Kubernetes controllers constantly current state ko desired state ke saath match karne ki koshish karte hain.</p>
+<hr>
+<h3>❓ 72. Significance of replicates in kubernetes Deployment?</h3>
+<p>Replicas ensure karte hain ki application highly available ho. Agar koi pod fail ho jaye to Deployment automatically naye pod create karta hai to match desired replica count.</p>
+<hr>
+<h3>❓ 73. What is POD privileged?</h3>
+<p>Privileged pod wo hota hai jisko host machine ke low-level resources ka access milta hai jaise:</p>
+<ul>
+<li>
+<p>Host network</p>
+</li>
+<li>
+<p>Kernel modules</p>
+</li>
+<li>
+<p>System devices</p>
+</li>
+</ul>
+<p>YAML Example:</p>
+<p>securityContext:<br>
+privileged: true</p>
+<hr>
+<h3>❓ 74. What happens if pod cannot be scheduled?</h3>
+<p>Agar pod schedule nahi ho pata (due to lack of resources, node taints, etc.) to:</p>
+<ul>
+<li>
+<p>Wo <code inline="">Pending</code> state me rehta hai</p>
+</li>
+<li>
+<p>Scheduler repeatedly try karta hai jab tak suitable node mil jaye</p>
+</li>
+<li>
+<p><code inline="">kubectl describe pod</code> se failure ka reason mil sakta hai</p>
+</li>
+</ul>
+<hr>
+<h3>❓ 75. What is daemonset and how is its scheduling unique?</h3>
+<p>DaemonSet har node pe ek pod run karta hai. Ye typically use hota hai logging, monitoring, aur network agents ke liye.</p>
+<ul>
+<li>
+<p>Jaise hi naya node join kare, DaemonSet ka pod usme deploy ho jata hai</p>
+</li>
+</ul>
+<hr>
+<h3>❓ 76. How does kubernetes handle pod scheduling failure?</h3>
+<p>Kubernetes pod scheduling fail hone par retry karta hai jab tak:</p>
+<ul>
+<li>
+<p>Resources available ho jayein</p>
+</li>
+<li>
+<p>Taints/tolerations ya affinity rules satisfy ho jayein</p>
+</li>
+</ul>
+<p>Pod <code inline="">Pending</code> state me rehta hai aur <code inline="">kubectl describe</code> me failure ka cause dikhata hai.</p>
+<hr>
+<h3>❓ 77. What happens if a pod cannot be scheduled?</h3>
+<p>Same as Q74. Pod <code inline="">Pending</code> state me rehta hai jab tak scheduler uske liye node nahi dhoondh pata. Common causes:</p>
+<ul>
+<li>
+<p>Resource shortage</p>
+</li>
+<li>
+<p>Taints/No matching tolerations</p>
+</li>
+<li>
+<p>Affinity/Anti-affinity mismatch</p>
+</li>
+</ul>
+<hr>
+<h3>❓ 78. How do you monitor containers and their performance?</h3>
+<p>Tools like:</p>
+<ul>
+<li>
+<p>Prometheus + Grafana</p>
+</li>
+<li>
+<p>EFK stack (Elasticsearch, Fluentd, Kibana)</p>
+</li>
+<li>
+<p>Metrics Server</p>
+</li>
+</ul>
+<p>Commands:</p>
+<p>kubectl top pod<br>
+kubectl logs </p>
+<hr>
+<h3>❓ 79. What are microservices and how do containers benefit them?</h3>
+<p>Microservices architecture me app multiple independent services me split hoti hai. Containers isme benefit dete hain:</p>
+<ul>
+<li>
+<p>Isolation</p>
+</li>
+<li>
+<p>Scalability</p>
+</li>
+<li>
+<p>Easy CI/CD and rollback</p>
+</li>
+<li>
+<p>Language/runtime independence</p>
+</li>
+</ul>
+<hr>
+<h3>❓ 80. Explain the role of Dockerfile?</h3>
+<p>Dockerfile ek script hai jo container image build karne ke liye instructions deta hai.</p>
+<p>Example:<br>
+FROM nginx:latest<br>
+COPY ./index.html /usr/share/nginx/html<br>
+CMD ["nginx", "-g", "daemon off;"]</p>
+<hr>
+<h3>❓ 81. Describe Container Networking - How do Containers communicate?</h3>
+<ul>
+<li>
+<p>Same Pod: localhost (inter-container communication)</p>
+</li>
+<li>
+<p>Same Node: Bridge network</p>
+</li>
+<li>
+<p>Across Nodes: CNI plugin (Calico, Flannel, etc.)</p>
+</li>
+<li>
+<p>Services provide stable DNS/IP for accessing pods</p>
+</li>
+</ul>
+<p>Example:<br>
+kubectl exec -it  -- curl :</p></body></html><!--EndFragment-->
+</body>
+</html>
