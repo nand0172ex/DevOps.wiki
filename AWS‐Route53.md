@@ -385,3 +385,263 @@ Route 53 deep AWS integration, better automation and IAM control provide karta 
 **Answer:**  
 **“AWS Route 53 is not just DNS, it’s a global traffic control system for highly available applications.”**
 
+<html>
+<body>
+<!--StartFragment--><html contenteditable="false"><head><style>
+a {
+    text-decoration: none;
+    color: #464feb;
+}
+tr th, tr td {
+    border: 1px solid #e6e6e6;
+}
+tr th {
+    background-color: #f5f5f5;
+}
+</style></head><tbody contenteditable="false"><tr><td style="vertical-align:top"><div style="font-family:'Segoe UI';font-size:14px;font-style:normal;font-weight:400;line-height:20px"><h1>🚨 1️⃣ Route&nbsp;53 – REAL Incident‑Based SRE Scenarios</h1>
+<hr>
+<h2>✅ <strong>Incident 1: Primary Region Down – Traffic Not Failing Over</strong></h2>
+<h3>🔴 Scenario</h3>
+<p>Production app Mumbai region me run ho raha hai. Secondary DR Singapore me ready hai.<br>
+Region outage hua but <strong>users still hitting dead region</strong>.</p>
+<h3>❓ Root Cause</h3>
+<ul>
+<li>Route&nbsp;53 <strong>Failover routing configured</strong></li>
+<li>✅ Health check present</li>
+<li>❌ <strong>TTL set to 1 hour</strong></li>
+</ul>
+<h3>✅ Fix (SRE Approach)</h3>
+<ul>
+<li>Lower TTL to <strong>30–60 seconds</strong></li>
+<li>Health checks on <strong>/health endpoint</strong></li>
+<li>Regular <strong>DNS failover drills</strong></li>
+</ul>
+<h3>🎯 Learning</h3>
+<blockquote>
+<p>DNS failover is <strong>TTL‑dependent</strong>, not instant.</p>
+</blockquote>
+<hr>
+<h2>✅ <strong>Incident 2: Blue‑Green Deployment Caused Partial Outage</strong></h2>
+<h3>🔴 Scenario</h3>
+<p>New version deploy kiya using <strong>Weighted Routing (90/10)</strong><br>
+Suddenly error rate spike hua.</p>
+<h3>❓ Root Cause</h3>
+<ul>
+<li>New version unstable</li>
+<li>Health check missing on new endpoint</li>
+<li>Route&nbsp;53 still sending 10% traffic</li>
+</ul>
+<h3>✅ Fix</h3>
+<ul>
+<li>Attach <strong>health checks</strong> to weighted records</li>
+<li>Rollback by setting weight = 0</li>
+</ul>
+<h3>🎯 Learning</h3>
+<blockquote>
+<p>Weighted routing without health checks is risky.</p>
+</blockquote>
+<hr>
+<h2>✅ <strong>Incident 3: Internal Services Not Resolving</strong></h2>
+<h3>🔴 Scenario</h3>
+<p>Microservices using <code>*.internal.company</code> suddenly DNS fail</p>
+<h3>❓ Root Cause</h3>
+<ul>
+<li>Private Hosted Zone attached to only <strong>one VPC</strong></li>
+<li>New VPC created for scaling</li>
+</ul>
+<h3>✅ Fix</h3>
+<ul>
+<li>Associate Private Hosted Zone with all VPCs</li>
+<li>Use IaC validation</li>
+</ul>
+<h3>🎯 Learning</h3>
+<blockquote>
+<p>Private Hosted Zones are <strong>VPC‑scoped</strong>, not auto‑shared.</p>
+</blockquote>
+<hr>
+<h2>✅ <strong>Incident 4: Route&nbsp;53 Healthy but App Still Down</strong></h2>
+<h3>🔴 Scenario</h3>
+<p>Health checks passing but users seeing 500 errors</p>
+<h3>❓ Root Cause</h3>
+<ul>
+<li>Health check URL = <code>/</code></li>
+<li>App backend failing deeper APIs</li>
+</ul>
+<h3>✅ Fix</h3>
+<ul>
+<li>Health check on <strong>deep application dependency</strong></li>
+<li>Integrate CloudWatch alarms</li>
+</ul>
+<h3>🎯 Learning</h3>
+<blockquote>
+<p>Health checks must be <strong>meaningful</strong>, not shallow.</p>
+</blockquote>
+<hr>
+<h1>🔀 2️⃣ Route&nbsp;53 vs ALB vs CloudFront (Flow Diagrams Explained)</h1>
+<hr>
+<h2>🟢 <strong>A. Route&nbsp;53 Flow (DNS Layer)</strong></h2>
+<pre node="[object Object]"><code>User
+ ↓ (DNS Query)
+Route 53
+ ↓ (Routing Policy)
+IP / ALB / CloudFront
+</code></pre>
+<h3>✅ What Route&nbsp;53 does</h3>
+<ul>
+<li>DNS resolution</li>
+<li>Traffic steering (Geo, Latency)</li>
+<li>Failover between regions</li>
+</ul>
+<p>❌ What it DOES NOT do</p>
+<ul>
+<li>Load balancing per request</li>
+<li>SSL termination</li>
+</ul>
+<hr>
+<h2>🟢 <strong>B. ALB Flow (Application Layer – L7)</strong></h2>
+<pre node="[object Object]"><code>User
+ ↓
+ALB
+ ↓ (Path/Host routing)
+EC2 / ECS / EKS
+</code></pre>
+<h3>✅ ALB is used for</h3>
+<ul>
+<li>HTTP/HTTPS routing</li>
+<li>Per‑request load balancing</li>
+<li>SSL offloading</li>
+</ul>
+<blockquote>
+<p>ALB ≠ global → it’s <strong>region‑specific</strong></p>
+</blockquote>
+<hr>
+<h2>🟢 <strong>C. CloudFront Flow (Edge / CDN Layer)</strong></h2>
+<pre node="[object Object]"><code>User (Global)
+ ↓
+CloudFront Edge
+ ↓
+ALB / S3 / API Gateway
+</code></pre>
+<h3>✅ CloudFront is used for</h3>
+<ul>
+<li>Caching</li>
+<li>DDoS protection</li>
+<li>Ultra‑low latency</li>
+</ul>
+<hr>
+<h2>🧠 <strong>Real Production Stack Example</strong></h2>
+<pre node="[object Object]"><code>Route 53 (Latency Routing)
+ ↓
+CloudFront
+ ↓
+ALB (Multi‑AZ)
+ ↓
+App Servers
+</code></pre>
+<hr>
+<h1>🎤 3️⃣ Mock Interview – Route&nbsp;53 (Q → A → Follow‑up)</h1>
+<hr>
+<h3><strong>Q1:</strong> How would you do zero‑downtime deployment using Route&nbsp;53?</h3>
+<p><strong>Answer:</strong><br>
+Weighted routing use karunga. Initially 100/0 traffic. Phir gradually 90/10, 70/30. Health checks enable rahenge.</p>
+<p><strong>Follow‑up:</strong><br>
+❓ What if new version fails?</p>
+<p>✅ Instantly weight = 0, traffic rollback.</p>
+<hr>
+<h3><strong>Q2:</strong> Route&nbsp;53 vs ALB – which is faster?</h3>
+<p><strong>Answer:</strong><br>
+ALB faster hai request‑level pe. Route&nbsp;53 DNS‑level pe kaam karta hai aur TTL delay hota hai.</p>
+<p><strong>Follow‑up:</strong><br>
+❓ Can Route&nbsp;53 replace ALB?</p>
+<p>✅ Nahi, dono different layers pe kaam karte hain.</p>
+<hr>
+<h3><strong>Q3:</strong> How do you design DR using Route&nbsp;53?</h3>
+<p><strong>Answer:</strong><br>
+Failover routing + health checks. Primary region active, secondary standby.</p>
+<p><strong>Follow‑up:</strong><br>
+❓ DR failover kitna fast hota hai?</p>
+<p>✅ TTL ke hisaab se, usually 1–2 minutes.</p>
+<hr>
+<h3><strong>Q4:</strong> How do private services resolve DNS?</h3>
+<p><strong>Answer:</strong><br>
+Private Hosted Zones attached to VPCs.</p>
+<p><strong>Follow‑up:</strong><br>
+❓ Cross‑account?</p>
+<p>✅ Yes, via VPC sharing / associations.</p>
+<hr>
+<h1>🌐 4️⃣ Combined AWS VPC + Route&nbsp;53 Networking Deep Dive</h1>
+<hr>
+<h2>✅ <strong>Complete Enterprise Architecture</strong></h2>
+<pre node="[object Object]"><code>Internet Users
+ ↓
+Route 53 (Geo / Latency Routing)
+ ↓
+CloudFront
+ ↓
+ALB (Public Subnet, Multi‑AZ)
+ ↓
+App EC2 (Private Subnet)
+ ↓
+RDS (Private Subnet)
+
+Internal Services
+ ↓
+Private Hosted Zone
+ ↓
+Internal ALB
+</code></pre>
+<hr>
+<h2>🔐 Security Layering (VPC + DNS)</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="___i31lg00 f10pi13n f14t3ns0 f1nbblvp fat0sn4 f1ov4xf1 fekwl8i f1lmfglv f1oz7aqm f1abmfm4 f1w619qj f16h0jq8">
+Layer | Control
+-- | --
+DNS | Route 53 Routing + Failover
+Network | VPC Subnets + NACL
+Instance | Security Groups
+App | ALB rules
+Edge | CloudFront + WAF
+
+</div>
+<hr>
+<h2>🧠 SRE Design Principles Applied</h2>
+<ul>
+<li><strong>Reliability:</strong> DNS failover + Multi‑AZ</li>
+<li><strong>Scalability:</strong> Global DNS + ALB</li>
+<li><strong>Resilience:</strong> Region‑level isolation</li>
+<li><strong>Cost control:</strong> Private DNS + endpoints</li>
+</ul>
+<hr>
+<h2>✅ Final SRE One‑Line Summary</h2>
+<blockquote>
+<p><strong>“Route&nbsp;53 controls <em>where</em> traffic goes, ALB controls <em>how</em> traffic flows, and VPC controls <em>who</em> can talk to whom.”</strong></p></blockquote></div></td></tr><tr></tr></tbody></html><!--EndFragment-->
+</body>
+</html>
