@@ -3,7 +3,7 @@
 
 ***
 
-### **Q1. Scenario:**
+**Q1. Scenario:**
 
 You need cheap, highly durable storage for application logs. Which AWS service will you use and why?
 
@@ -21,7 +21,7 @@ Haan. S3 single object size **5 TB** tak allow karta hai. Agar object 100 MB se 
 
 ***
 
-### **Q3. Scenario:**
+ **Q3. Scenario:**
 
 A bucket data accidentally deleted ho gaya. How can you recover?
 
@@ -30,7 +30,7 @@ Agar **Versioning enabled** hai to deleted object ka older version restore ho sa
 
 ***
 
-### **Q4. Scenario:**
+ **Q4. Scenario:**
 
 User complains S3 upload is slow.
 
@@ -43,7 +43,7 @@ User complains S3 upload is slow.
 
 ***
 
-### **Q5. Scenario:**
+**Q5. Scenario:**
 
 Your app needs static content hosting.
 
@@ -52,7 +52,7 @@ S3 static website hosting use ho sakta hai, but **best practice** hai S3 ko **Cl
 
 ***
 
-### **Q6. Scenario:**
+**Q6. Scenario:**
 
 Why S3 is globally available but region‑specific?
 
@@ -61,7 +61,7 @@ S3 buckets **region‑specific** hote hain but service globally accessible hoti 
 
 ***
 
-### **Q7. Scenario:**
+**Q7. Scenario:**
 
 How do you secure sensitive data in S3?
 
@@ -74,7 +74,7 @@ How do you secure sensitive data in S3?
 
 ***
 
-### **Q8. Scenario:**
+**Q8. Scenario:**
 
 Why did AWS recommend disabling ACLs?
 
@@ -83,7 +83,7 @@ ACLs complex aur error‑prone hote hain. AWS **Object Ownership – Bucket owne
 
 ***
 
-### **Q9. Scenario:**
+**Q9. Scenario:**
 
 Application in private subnet can’t access S3.
 
@@ -96,7 +96,7 @@ Best fix → **Gateway VPC Endpoint for S3**, no NAT required.
 
 ***
 
-### **Q10. Scenario:**
+ **Q10. Scenario:**
 
 You want to prevent accidental object overwrite.
 
@@ -105,7 +105,7 @@ Enable **Versioning**, jisse every update ka new version create hota rahe.
 
 ***
 
-### **Q11. Scenario:**
+ **Q11. Scenario:**
 
 How do you audit who accessed S3 objects?
 
@@ -117,7 +117,7 @@ How do you audit who accessed S3 objects?
 
 ***
 
-### **Q12. Scenario:**
+**Q12. Scenario:**
 
 What happens if you delete a versioned bucket?
 
@@ -126,7 +126,7 @@ Bucket delete hone ke liye **all versions and delete markers** manually delete k
 
 ***
 
-### **Q13. Scenario:**
+**Q13. Scenario:**
 
 Difference between bucket policy and IAM policy?
 
@@ -135,7 +135,7 @@ IAM policy user‑centric hoti hai, bucket policy resource‑centric hoti hai. S
 
 ***
 
-### **Q14. Scenario:**
+**Q14. Scenario:**
 
 Which S3 storage class is cheapest?
 
@@ -144,7 +144,7 @@ Which S3 storage class is cheapest?
 
 ***
 
-### **Q15. Scenario:**
+**Q15. Scenario:**
 
 S3 durability vs availability?
 
@@ -159,7 +159,7 @@ S3 durability zyada hoti hai than availability.
 
 ***
 
-### **Q16. Scenario:**
+ **Q16. Scenario:**
 
 Cost suddenly spike ho gaya S3 me.
 
@@ -172,7 +172,7 @@ Cost suddenly spike ho gaya S3 me.
 
 ***
 
-### **Q17. Scenario:**
+ **Q17. Scenario:**
 
 Design log retention policy for 1 year.
 
@@ -184,8 +184,7 @@ Design log retention policy for 1 year.
     Lifecycle rules automate kar denge.
 
 ***
-
-### **Q18. Scenario:**
+**Q18. Scenario:**
 
 Enable WORM (Write Once Read Many).
 
@@ -194,7 +193,7 @@ Use **S3 Object Lock** with Compliance mode. Ye legal aur financial data ke liye
 
 ***
 
-### **Q19. Scenario:**
+ **Q19. Scenario:**
 
 Website traffic global hai.
 
@@ -203,7 +202,7 @@ S3 + **CloudFront** + Route 53 latency routing → best solution.
 
 ***
 
-### **Q20. Scenario:**
+ **Q20. Scenario:**
 
 User gets 403 AccessDenied.
 
@@ -216,7 +215,7 @@ User gets 403 AccessDenied.
 
 ***
 
-### **Q21. Scenario:**
+**Q21. Scenario:**
 
 S3 objects encrypted but app can’t read.
 
@@ -225,7 +224,7 @@ Check **KMS key permissions**. IAM role ko `kms:Decrypt` allow nahi hai.
 
 ***
 
-### **Q22. Scenario:**
+ **Q22. Scenario:**
 
 Prevent uploads without encryption.
 
@@ -238,7 +237,7 @@ Bucket policy add karo:
 
 ***
 
-### **Q23. Scenario:**
+ **Q23. Scenario:**
 
 How to reduce S3 API calls cost?
 
@@ -250,7 +249,7 @@ How to reduce S3 API calls cost?
 
 ***
 
-### **Q24. Scenario:**
+ **Q24. Scenario:**
 
 Can S3 be used as a database?
 
@@ -259,7 +258,7 @@ No. S3 object storage hai, not transactional DB. Analytics ke liye Athena use ka
 
 ***
 
-### **Q25. Scenario:**
+**Q25. Scenario:**
 
 Need query a large CSV without downloading.
 
@@ -268,7 +267,7 @@ Use **S3 Select**, jo partial data return karta hai.
 
 ***
 
-### **Q26. Scenario:**
+ **Q26. Scenario:**
 
 How to stop public access across account?
 
@@ -277,7 +276,7 @@ Use **Account‑level Block Public Access**, ye sab buckets pe apply hota hai.
 
 ***
 
-### **Q27. Scenario:**
+ **Q27. Scenario:**
 
 Cross‑account access needed.
 
@@ -285,8 +284,7 @@ Cross‑account access needed.
 Bucket policy with trusted account + IAM role assume.
 
 ***
-
-### **Q28. Scenario:**
+ **Q28. Scenario:**
 
 Replication fails silently.
 
@@ -308,7 +306,7 @@ Expected behavior. Agar frequent access hota hai → **Glacier Instant Retrieval
 
 ***
 
-### **Q30. Scenario:**
+ **Q30. Scenario:**
 
 How to monitor S3 health?
 
@@ -320,8 +318,7 @@ CloudWatch metrics:
 *   Storage Lens
 
 ***
-
-### **Q31. Scenario:**
+ **Q31. Scenario:**
 
 Prevent delete of critical objects.
 
@@ -333,7 +330,7 @@ Prevent delete of critical objects.
 
 ***
 
-### **Q32. Scenario:**
+ **Q32. Scenario:**
 
 How to design S3 for multi‑tenant app?
 
@@ -342,7 +339,7 @@ Prefix‑based separation (`/tenantA/`), bucket policy conditions, or separate b
 
 ***
 
-### **Q33. Scenario:**
+ **Q33. Scenario:**
 
 S3 request throttling issue?
 
@@ -351,7 +348,7 @@ Modern S3 auto‑scales. Issue usually app‑side retry logic or network issue h
 
 ***
 
-### **Q34. Scenario:**
+**Q34. Scenario:**
 
 Need temporary access to upload files.
 
@@ -360,7 +357,7 @@ Use **Pre‑Signed URLs**, limited time & scope access.
 
 ***
 
-### **Q35. Scenario:**
+ **Q35. Scenario:**
 
 Lifecycle rule causing unexpected delete.
 
@@ -373,7 +370,7 @@ Check prefix filter, test in non‑prod first. Lifecycle rules **irreversible** 
 
 ***
 
-### **Q36. Scenario:**
+ **Q36. Scenario:**
 
 Design S3 based DR strategy.
 
@@ -382,7 +379,7 @@ Enable **Cross‑Region Replication (CRR)** + Versioning + periodic restore dril
 
 ***
 
-### **Q37. Scenario:**
+ **Q37. Scenario:**
 
 RPO < 15 minutes required.
 
@@ -391,7 +388,7 @@ Use **Replication Time Control (RTC)**.
 
 ***
 
-### **Q38. Scenario:**
+ **Q38. Scenario:**
 
 Security team wants exfiltration protection.
 
@@ -404,7 +401,7 @@ Bucket policy with:
 
 ***
 
-### **Q39. Scenario:**
+ **Q39. Scenario:**
 
 How SREs reduce blast radius in S3?
 
@@ -416,7 +413,7 @@ How SREs reduce blast radius in S3?
 
 ***
 
-### **Q40. Scenario:**
+ **Q40. Scenario:**
 
 Design data lake on S3.
 
@@ -426,7 +423,7 @@ Lifecycle + Glue + Athena architecture.
 
 ***
 
-### **Q41. Scenario:**
+ **Q41. Scenario:**
 
 Incident: sudden object delete.
 
@@ -435,7 +432,7 @@ Check CloudTrail Data Events → identify IAM role → roll back via versioning.
 
 ***
 
-### **Q42. Scenario:**
+ **Q42. Scenario:**
 
 Control access based on IP.
 
@@ -444,7 +441,7 @@ Bucket policy with `aws:SourceIp` or force CloudFront + WAF.
 
 ***
 
-### **Q43. Scenario:**
+ **Q43. Scenario:**
 
 Multi‑region low latency access.
 
@@ -453,7 +450,7 @@ S3 **Multi‑Region Access Points**.
 
 ***
 
-### **Q44. Scenario:**
+ **Q44. Scenario:**
 
 Need immutability + retention.
 
@@ -462,7 +459,7 @@ Object Lock + Compliance mode + retention policies.
 
 ***
 
-### **Q45. Scenario:**
+ **Q45. Scenario:**
 
 Prevent non‑TLS access.
 
@@ -471,7 +468,7 @@ Bucket policy deny if `aws:SecureTransport = false`.
 
 ***
 
-### **Q46. Scenario:**
+ **Q46. Scenario:**
 
 What breaks CRR most commonly?
 
@@ -483,7 +480,7 @@ What breaks CRR most commonly?
 
 ***
 
-### **Q47. Scenario:**
+ **Q47. Scenario:**
 
 How to measure S3 usage org‑wide?
 
@@ -492,7 +489,7 @@ S3 Storage Lens + Cost Explorer.
 
 ***
 
-### **Q48. Scenario:**
+ **Q48. Scenario:**
 
 How to audit public buckets continuously?
 
@@ -501,7 +498,7 @@ AWS Config + Access Analyzer + GuardDuty S3 alerts.
 
 ***
 
-### **Q49. Scenario:**
+ **Q49. Scenario:**
 
 S3 outage safety?
 
@@ -510,7 +507,7 @@ Multi‑region replication + cached data at CloudFront edge.
 
 ***
 
-### **Q50. Final Interview One‑Liner**
+ **Q50. Final Interview One‑Liner**
 
 **Answer:**  
 **“Amazon S3 is not just storage — it’s the backbone of secure, durable, and cost‑optimized cloud data platforms when designed with lifecycle, security, and resiliency in mind.”**
