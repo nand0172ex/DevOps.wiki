@@ -320,7 +320,7 @@ Neeche **sample 10 scenario‑based questions** de raha hoon (agar aap chahein t
 
 ***
 
-### **Q1. Scenario:**
+**Q1. Scenario:**
 
 You are designing a simple web application with a public-facing web server and a private database. How will you design the AWS VPC architecture and which components will you use?
 
@@ -330,7 +330,7 @@ Web server ko **Security Group** allow karega inbound HTTP/HTTPS, aur database S
 
 ***
 
-### **Q2. Scenario:**
+ **Q2. Scenario:**
 
 Your private EC2 instances need internet access only for software updates, but should not be accessible from the internet. How will you achieve this?
 
@@ -340,7 +340,7 @@ Isse EC2 outbound internet use kar sakta hai (yum update, apt update) but inboun
 
 ***
 
-### **Q3. Scenario:**
+ **Q3. Scenario:**
 
 Two applications running in different AWS VPCs need to communicate privately without using the internet. What solution will you use and why?
 
@@ -350,7 +350,7 @@ CIDR overlap nahi hona chahiye aur route tables update karni padti hain. Agar mu
 
 ***
 
-### **Q4. Scenario:**
+ **Q4. Scenario:**
 
 Your organization wants centralized connectivity between 20 VPCs and an on‑premises data center. Which AWS service will you choose?
 
@@ -360,7 +360,7 @@ Ye transitive routing support karta hai, jo VPC Peering me possible nahi hota. E
 
 ***
 
-### **Q5. Scenario:**
+ **Q5. Scenario:**
 
 A security team wants an additional layer of network security apart from Security Groups. What will you implement and why?
 
@@ -370,7 +370,7 @@ Ye extra protection deta hai jaise IP blocking, country‑based traffic restrict
 
 ***
 
-### **Q6. Scenario:**
+ **Q6. Scenario:**
 
 Your EC2 instances in private subnets need to access Amazon S3 securely without using NAT Gateway. How will you design this?
 
@@ -380,7 +380,7 @@ Iska fayda hai **cost reduction** (no NAT data charges) aur **better security**,
 
 ***
 
-### **Q7. Scenario:**
+ **Q7. Scenario:**
 
 You want to monitor and troubleshoot network traffic inside your VPC. What AWS feature will you use?
 
@@ -390,7 +390,7 @@ Logs ko **CloudWatch Logs** ya **S3** me store karke analysis ki ja sakti hai. Y
 
 ***
 
-### **Q8. Scenario:**
+ **Q8. Scenario:**
 
 You need secure administrative access to private EC2 instances from the internet. How will you design this?
 
@@ -400,7 +400,7 @@ Private EC2 instances direct internet expose nahi hote, unko bastion ke through 
 
 ***
 
-### **Q9. Scenario:**
+ **Q9. Scenario:**
 
 Your company is running multiple AWS accounts and wants centralized network management. What approach will you suggest?
 
@@ -410,7 +410,7 @@ Isse security, IP management aur governance centralized ho jati hai, jo large en
 
 ***
 
-### **Q10. Scenario:**
+ **Q10. Scenario:**
 
 Design a highly available VPC architecture for a production application.
 
