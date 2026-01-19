@@ -1,4 +1,3 @@
-- [[EC2]]
 ## BASIC EC2 (1–20)
 
 Q1. What is Amazon EC2?  
