@@ -2,7 +2,7 @@
 
 ***
 
-### **Q1. (Definition + Scenario)**
+ **Q1. (Definition + Scenario)**
 
 AWS IAM is used to manage access to AWS resources. How would you explain IAM to a fresher and why is it important?
 
@@ -11,7 +11,7 @@ IAM (Identity and Access Management) AWS ka **security backbone** hai. Ye decide
 
 ***
 
-### **Q2. (Component: IAM User)**
+ **Q2. (Component: IAM User)**
 
 What is an IAM User and when should you create one?
 
@@ -20,7 +20,7 @@ IAM User ek **individual identity** hoti hai (human ya application). Use case: A
 
 ***
 
-### **Q3. (Scenario)**
+ **Q3. (Scenario)**
 
 Developer needs AWS Console and CLI access. How will you configure IAM?
 
@@ -29,7 +29,7 @@ IAM User create karunga, **Console password + Access Keys** enable karunga. Mini
 
 ***
 
-### **Q4. (Lifecycle)**
+ **Q4. (Lifecycle)**
 
 What is the lifecycle of an IAM User?
 
@@ -39,7 +39,7 @@ Unused users security risk hote hain.
 
 ***
 
-### **Q5. (Component: IAM Group)**
+ **Q5. (Component: IAM Group)**
 
 Why use IAM Groups?
 
@@ -48,7 +48,7 @@ Groups permission management simple banaate hain. Multiple users ko same permiss
 
 ***
 
-### **Q6. (Scenario)**
+ **Q6. (Scenario)**
 
 10 developers join team. How will you manage permissions?
 
@@ -57,7 +57,7 @@ IAM Group `Developers` banaunga, required policies attach karunga, users ko grou
 
 ***
 
-### **Q7. (Component: IAM Policy)**
+ **Q7. (Component: IAM Policy)**
 
 What is an IAM Policy?
 
@@ -66,7 +66,7 @@ IAM Policy JSON document hoti hai jo **Allow/Deny actions** define karti hai on 
 
 ***
 
-### **Q8. (Scenario)**
+ **Q8. (Scenario)**
 
 User getting AccessDenied error.
 
@@ -80,7 +80,7 @@ Check:
 
 ***
 
-### **Q9. (Definition + Scenario)**
+ **Q9. (Definition + Scenario)**
 
 Difference between Managed Policy and Inline Policy?
 
@@ -89,7 +89,7 @@ Managed reusable hoti hai, inline single identity ke liye hoti hai. Best practic
 
 ***
 
-### **Q10. (Component: Root User)**
+ **Q10. (Component: Root User)**
 
 Why should root user not be used daily?
 
@@ -98,7 +98,7 @@ Root user unlimited power rakhta hai. Compromise ka matlab full account compromi
 
 ***
 
-### **Q11. (Scenario)**
+ **Q11. (Scenario)**
 
 How do you protect root user?
 
@@ -107,7 +107,7 @@ MFA enable, access keys delete, no daily usage, credentials securely store.
 
 ***
 
-### **Q12. (Component Definition)**
+ **Q12. (Component Definition)**
 
 What is IAM Role?
 
@@ -116,7 +116,7 @@ IAM Role ek **temporary identity** hoti hai jisme credentials rotate hote rehte 
 
 ***
 
-### **Q13. (Scenario)**
+ **Q13. (Scenario)**
 
 EC2 needs to access S3 securely. How?
 
@@ -125,7 +125,7 @@ IAM Role attach karunga EC2 ke sath. Access keys hardcode kabhi nahi.
 
 ***
 
-### **Q14. (Lifecycle)**
+ **Q14. (Lifecycle)**
 
 IAM Role lifecycle explain?
 
@@ -134,7 +134,7 @@ Create → Trust policy define → Permission policy attach → Assume role → 
 
 ***
 
-### **Q15. (One‑liner)**
+ **Q15. (One‑liner)**
 
 IAM best practice summary?
 
@@ -147,7 +147,7 @@ IAM best practice summary?
 
 ***
 
-### **Q16. (Policy Structure)**
+ **Q16. (Policy Structure)**
 
 Explain IAM Policy structure.
 
@@ -156,7 +156,7 @@ Policy has Version, Statement, Effect, Action, Resource, Condition. Condition po
 
 ***
 
-### **Q17. (Scenario)**
+ **Q17. (Scenario)**
 
 Restrict access only from office IP.
 
@@ -165,7 +165,7 @@ Bucket/IAM policy me `aws:SourceIp` condition add karenge.
 
 ***
 
-### **Q18. (Scenario)**
+ **Q18. (Scenario)**
 
 User should access S3 only via HTTPS.
 
@@ -174,7 +174,7 @@ Policy deny if `aws:SecureTransport = false`.
 
 ***
 
-### **Q19. (Component)**
+ **Q19. (Component)**
 
 What is Trust Policy?
 
@@ -183,7 +183,7 @@ Trust policy decide karti hai **kaun role assume kar sakta hai** (EC2, Lambda, a
 
 ***
 
-### **Q20. (Scenario)**
+ **Q20. (Scenario)**
 
 Cross‑account access needed.
 
@@ -192,7 +192,7 @@ Role create karo target account me, trust source account, assume role via STS.
 
 ***
 
-### **Q21. (Troubleshooting)**
+ **Q21. (Troubleshooting)**
 
 AssumeRole failing.
 
@@ -201,7 +201,7 @@ Check trust policy, sts:AssumeRole permission, external ID if needed.
 
 ***
 
-### **Q22. (Component)**
+ **Q22. (Component)**
 
 What is AWS STS?
 
@@ -210,7 +210,7 @@ STS temporary credentials issue karta hai — short‑lived & secure.
 
 ***
 
-### **Q23. (Scenario)**
+ **Q23. (Scenario)**
 
 Lambda accessing DynamoDB.
 
@@ -219,7 +219,7 @@ Lambda execution role with minimal DynamoDB permissions.
 
 ***
 
-### **Q24. (IAM vs Resource Policy)**
+ **Q24. (IAM vs Resource Policy)**
 
 Difference?
 
@@ -228,7 +228,7 @@ IAM user‑centric, resource policy resource‑centric (S3, KMS, SQS).
 
 ***
 
-### **Q25. (Scenario)**
+ **Q25. (Scenario)**
 
 Excessive permissions discovered.
 
@@ -237,7 +237,7 @@ Use IAM Access Analyzer + last accessed data → right‑size permissions.
 
 ***
 
-### **Q26. (Component)**
+ **Q26. (Component)**
 
 What is Permission Boundary?
 
@@ -246,7 +246,7 @@ Maximum limit define karta hai jo user/role cross nahi kar sakta.
 
 ***
 
-### **Q27. (Scenario)**
+ **Q27. (Scenario)**
 
 Prevent developers from escalation.
 
@@ -255,7 +255,7 @@ Permission boundary + SCP use karenge.
 
 ***
 
-### **Q28. (Lifecycle)**
+ **Q28. (Lifecycle)**
 
 Access key rotation best practice?
 
@@ -264,7 +264,7 @@ Access key rotation best practice?
 
 ***
 
-### **Q29. (Scenario)**
+ **Q29. (Scenario)**
 
 Credential leaked accidentally.
 
@@ -273,7 +273,7 @@ Key rotate immediately, sessions revoke, CloudTrail review.
 
 ***
 
-### **Q30. (Component)**
+ **Q30. (Component)**
 
 IAM Access Analyzer use?
 
@@ -282,7 +282,7 @@ Detects public & cross‑account access risk.
 
 ***
 
-### **Q31. (Scenario)**
+ **Q31. (Scenario)**
 
 Who deleted an EC2 instance?
 
@@ -291,7 +291,7 @@ IAM + CloudTrail → event lookup.
 
 ***
 
-### **Q32. (IAM Cost)**
+ **Q32. (IAM Cost)**
 
 Is IAM charged?
 
@@ -300,7 +300,7 @@ No, IAM free hai. Indirect cost via logging ho sakta hai.
 
 ***
 
-### **Q33. (Scenario)**
+ **Q33. (Scenario)**
 
 Third‑party tool needs AWS access.
 
@@ -309,7 +309,7 @@ Use role + external ID, never share root/user creds.
 
 ***
 
-### **Q34. (IAM + S3)**
+ **Q34. (IAM + S3)**
 
 Secure S3 access?
 
@@ -318,7 +318,7 @@ IAM roles + bucket policy + VPC endpoint conditions.
 
 ***
 
-### **Q35. (Common Mistake)**
+ **Q35. (Common Mistake)**
 
 Biggest IAM mistake?
 
@@ -331,7 +331,7 @@ Using `AdministratorAccess` everywhere.
 
 ***
 
-### **Q36. (Enterprise Design)**
+ **Q36. (Enterprise Design)**
 
 How IAM works with AWS Organizations?
 
@@ -340,7 +340,7 @@ SCP high‑level guardrail banata hai, IAM uske andar permissions deta hai.
 
 ***
 
-### **Q37. (Scenario)**
+ **Q37. (Scenario)**
 
 Prod account policy violation.
 
@@ -349,7 +349,7 @@ SCP deny risky APIs (delete, public S3).
 
 ***
 
-### **Q38. (Zero Trust)**
+ **Q38. (Zero Trust)**
 
 IAM role in zero‑trust?
 
@@ -358,7 +358,7 @@ Short‑lived credentials, MFA, device‑based conditions.
 
 ***
 
-### **Q39. (Incident)**
+ **Q39. (Incident)**
 
 Privilege escalation attack.
 
@@ -367,7 +367,7 @@ Root cause usually wildcard permissions. Fix: audit + permission boundaries.
 
 ***
 
-### **Q40. (IAM + EKS)**
+ **Q40. (IAM + EKS)**
 
 Pod accessing AWS APIs.
 
@@ -376,7 +376,7 @@ IRSA (IAM Roles for Service Accounts).
 
 ***
 
-### **Q41. (Lifecycle)**
+ **Q41. (Lifecycle)**
 
 IAM cleanup strategy?
 
@@ -385,7 +385,7 @@ Unused users, keys, roles periodic deletion.
 
 ***
 
-### **Q42. (Condition Keys)**
+ **Q42. (Condition Keys)**
 
 Advanced condition example?
 
@@ -394,7 +394,7 @@ Time‑based, MFA enforced, OrgID check.
 
 ***
 
-### **Q43. (Monitoring)**
+ **Q43. (Monitoring)**
 
 IAM monitoring tools?
 
@@ -403,7 +403,7 @@ CloudTrail, Access Analyzer, GuardDuty.
 
 ***
 
-### **Q44. (IAM vs Cognito)**
+ **Q44. (IAM vs Cognito)**
 
 Difference?
 
@@ -412,7 +412,7 @@ IAM for AWS access, Cognito for application users.
 
 ***
 
-### **Q45. (Disaster Scenario)**
+ **Q45. (Disaster Scenario)**
 
 IAM locked out situation.
 
@@ -421,7 +421,7 @@ Root MFA recovery process, support case.
 
 ***
 
-### **Q46. (Security Review)**
+ **Q46. (Security Review)**
 
 IAM audit checklist?
 
@@ -430,7 +430,7 @@ Least privilege, no stale keys, MFA on, SCP enforced.
 
 ***
 
-### **Q47. (IAM at Scale)**
+ **Q47. (IAM at Scale)**
 
 How enterprises manage IAM?
 
@@ -439,7 +439,7 @@ Role‑based access, SSO, Organizations.
 
 ***
 
-### **Q48. (IAM & Automation)**
+ **Q48. (IAM & Automation)**
 
 IAM in CI/CD?
 
@@ -448,7 +448,7 @@ Pipeline roles, short‑term tokens, no secrets in code.
 
 ***
 
-### **Q49. (Final Scenario)**
+ **Q49. (Final Scenario)**
 
 Design IAM for a fintech app.
 
@@ -457,7 +457,7 @@ Strict roles, MFA, SCP, audit logs, no long‑term keys.
 
 ***
 
-### **Q50. FINAL INTERVIEW STATEMENT**
+ **Q50. FINAL INTERVIEW STATEMENT**
 
 **Answer:**  
 **“AWS IAM is not about giving access, it’s about controlling and constantly minimizing access throughout its lifecycle.”**
