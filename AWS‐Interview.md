@@ -1,3 +1,17 @@
+S — Situation
+In my previous role, I worked across RFC Engineering, Platform Engineering, DevSecOps, and FinOps, supporting end to end deployments on the AWS Cloud Platform.
+T — Task
+My responsibility was to take every deployment from the RFC approval stage through secure certificate management, automated infrastructure provisioning, CI/CD implementation, security integration, and finally cost optimization.
+A — Action
+•	I began by validating and processing RFC deployment requests, ensuring compliance and proper governance.
+•	For security, I implemented enterprise-grade certificate management using AWS ACM PCA.
+•	I automated the provisioning of AWS infrastructure using Terraform for:
+EC2, VPC, Route53, IAM, S3, and RDS.
+•	I handled CI/CD pipelines in Jenkins to streamline build, test, and deployment workflows.
+•	I integrated DevSecOps tools for vulnerability scanning, secrets management, compliance checks, and security policy enforcement.
+•	I used FinOps tools and practices for cost monitoring, tagging compliance, rightsizing, and managing Reserved Instances and Savings Plans.
+R — Result
+This end to end approach improved deployment reliability, strengthened cloud security, significantly automated infrastructure workflows, and reduced overall AWS costs through structured optimization.
 # 📘 AWS DevSecOps Tools – Proper Markdown Table
 
 ## **AWS DevSecOps Tools – Single Table**
